@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M51 — The Whirlpool Galaxy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #020408;
+    --deep: #080d14;
+    --nebula: #0d1a2e;
+    --star: #e8e4d8;
+    --gold: #c9a84c;
+    --blue-arm: #6ba3c9;
+    --dim: #8a8a9a;
+    --accent: #4a7fa5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--star);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Star field background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(232,228,216,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(232,228,216,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 8%, rgba(232,228,216,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 25%, rgba(232,228,216,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, rgba(232,228,216,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 12%, rgba(232,228,216,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 45%, rgba(232,228,216,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 70%, rgba(232,228,216,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 85%, rgba(232,228,216,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 90%, rgba(232,228,216,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 78%, rgba(232,228,216,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 88%, rgba(232,228,216,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 50%, rgba(232,228,216,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 55%, rgba(107,163,201,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 30%, rgba(201,168,76,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 60px 0 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .designation {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .title {
+    font-size: clamp(42px, 10vw, 72px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--star);
+    margin-bottom: 8px;
+  }
+
+  .title em {
+    font-style: italic;
+    color: var(--blue-arm);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin-top: 12px;
+  }
+
+  /* Galaxy visualization */
+  .galaxy-visual {
+    margin: 50px auto;
+    width: 220px;
+    height: 220px;
+    position: relative;
+  }
+
+  .galaxy-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #fff8e8, var(--gold) 40%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px 8px rgba(201,168,76,0.3), 0 0 60px 20px rgba(201,168,76,0.1);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .arm {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform-origin: 0 0;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    animation: spin 60s linear infinite;
+  }
+
+  .arm-1 {
+    border-top-color: rgba(107,163,201,0.5);
+    border-right-color: rgba(107,163,201,0.2);
+    transform: translate(-50%, -50%) rotate(0deg);
+    width: 120px;
+    height: 120px;
+  }
+
+  .arm-2 {
+    border-bottom-color: rgba(107,163,201,0.4);
+    border-left-color: rgba(107,163,201,0.15);
+    transform: translate(-50%, -50%) rotate(180deg);
+    width: 100px;
+    height: 100px;
+  }
+
+  .arm-3 {
+    border-top-color: rgba(201,168,76,0.2);
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 160px;
+    height: 160px;
+  }
+
+  /* Companion galaxy */
+  .companion {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, #e8dfc8, rgba(201,168,76,0.4) 50%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 12px 4px rgba(201,168,76,0.2);
+    animation: pulse 5s ease-in-out infinite 1s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  @keyframes pulse-companion {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .galaxy-label {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    margin-top: 8px;
+  }
+
+  /* Quick stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+    margin: 40px 0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--deep);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 44px 0 32px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+  }
+
+  .divider-symbol {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    opacity: 0.6;
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blue-arm);
+  }
+
+  .section-body {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(232,228,216,0.85);
+  }
+
+  .section-body p + p {
+    margin-top: 16px;
+  }
+
+  .highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .blue-highlight {
+    color: var(--blue-arm);
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+
+  .data-table tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .data-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td {
+    padding: 12px 0;
+    vertical-align: top;
+  }
+
+  .data-table td:first-child {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    width: 42%;
+    padding-right: 16px;
+    padding-top: 14px;
+  }
+
+  .data-table td:last-child {
+    color: var(--star);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+    margin: 24px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(232,228,216,0.85);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 2px rgba(201,168,76,0.4);
+  }
+
+  .timeline-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Callout */
+  .callout {
+    border-left: 2px solid var(--blue-arm);
+    padding: 20px 24px;
+    background: rgba(107,163,201,0.05);
+    margin: 28px 0;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(232,228,216,0.9);
+  }
+
+  /* Capture info */
+  .capture-box {
+    background: var(--nebula);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 28px;
+    margin-top: 50px;
+    position: relative;
+  }
+
+  .capture-box::before {
+    content: 'THIS IMAGE';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    background: var(--void);
+    padding: 0 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+  }
+
+  .capture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .capture-item {
+    font-size: 14px;
+  }
+
+  .capture-item span {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    line-height: 2;
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+  .fade-in:nth-child(4) { animation-delay: 0.4s; }
+  .fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .stats-bar { grid-template-columns: 1fr; }
+    .capture-grid { grid-template-columns: 1fr; }
+    .title { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero fade-in">
+    <div class="designation">Messier 51 &nbsp;·&nbsp; NGC 5194 &nbsp;·&nbsp; Canes Venatici</div>
+    <h1 class="title">The <em>Whirlpool</em><br>Galaxy</h1>
+    <p class="subtitle">23 million light-years from Earth</p>
+  </div>
+
+  <div class="galaxy-visual fade-in">
+    <div class="arm arm-1"></div>
+    <div class="arm arm-2"></div>
+    <div class="arm arm-3"></div>
+    <div class="galaxy-core"></div>
+    <div class="companion"></div>
+  </div>
+  <p class="galaxy-label">M51 &amp; NGC 5195 — not to scale</p>
+
+  <div class="stats-bar fade-in">
+    <div class="stat">
+      <span class="stat-value">23M</span>
+      <span class="stat-label">Light-Years</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">60,000</span>
+      <span class="stat-label">LY Diameter</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">160B</span>
+      <span class="stat-label">Solar Masses</span>
+    </div>
+  </div>
+
+  <!-- Discovery -->
+  <div class="section fade-in">
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-symbol">✦</div>
+      <div class="divider-line"></div>
+    </div>
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <span class="section-title">Discovery &amp; History</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">1773</span>
+        French astronomer <span class="highlight">Charles Messier</span> discovered M51 while hunting comets. He was cataloguing objects that might be mistaken for comets — and so one of the most magnificent galaxies in the sky entered the record books almost as an afterthought.
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1781</span>
+        Messier's colleague <span class="highlight">Pierre Méchain</span> discovered the companion galaxy NGC 5195, noting a faint second smudge nearby. The two objects were thought to be unrelated clouds for decades.
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1845</span>
+        Irish astronomer <span class="highlight">William Parsons, the 3rd Earl of Rosse</span>, used the Leviathan of Parsonstown — the largest telescope on Earth at the time, a 72-inch reflector he built with his own fortune — to observe M51 in detail. He became the first person to recognize and sketch its spiral structure. M51 became the <span class="highlight">first galaxy ever identified as a spiral</span>.
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1994 &amp; 2005</span>
+        Supernovae <span class="highlight">SN 1994I</span> and <span class="highlight">SN 2005cs</span> exploded within M51 — briefly outshining billions of stars combined. These events helped astronomers precisely measure M51's distance and study how massive stars die.
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2012</span>
+        Astronomers announced the detection of a possible <span class="highlight">extragalactic exoplanet</span> within M51 — which would make it the first planet ever discovered outside the Milky Way. Transit data from Chandra X-ray Observatory suggested a planet-sized object passing in front of an X-ray binary star. Confirmation remains ongoing.
+      </div>
+    </div>
+  </div>
+
+  <!-- Scientific -->
+  <div class="section fade-in">
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-symbol">✦</div>
+      <div class="divider-line"></div>
+    </div>
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <span class="section-title">Physical &amp; Scientific Nature</span>
+    </div>
+    <div class="section-body">
+      <p>M51 is classified as a <span class="highlight">grand-design spiral galaxy</span> — meaning its spiral arms are exceptionally well-organized and prominent, as opposed to the patchy arms seen in lesser spirals. It is a textbook example of the form, which is why astronomers have studied it for over 180 years.</p>
+      <p>At its heart lies a <span class="blue-highlight">supermassive black hole</span> surrounded by a Seyfert 2 active nucleus — a region of intense energy emission driven by infalling matter. The interaction with NGC 5195 has funneled gas toward this center, fueling the black hole and triggering star formation throughout the spiral arms.</p>
+    </div>
+
+    <table class="data-table">
+      <tr><td>Type</td><td>Grand-design Spiral Galaxy (SA(s)bc pec)</td></tr>
+      <tr><td>Distance</td><td>~23 million light-years (estimates range 15–35M ly)</td></tr>
+      <tr><td>Diameter</td><td>60,000 light-years</td></tr>
+      <tr><td>Mass</td><td>160 billion solar masses</td></tr>
+      <tr><td>Stars</td><td>~100 billion</td></tr>
+      <tr><td>Apparent Magnitude</td><td>8.4 (visible in binoculars)</td></tr>
+      <tr><td>Constellation</td><td>Canes Venatici (The Hunting Dogs)</td></tr>
+      <tr><td>Coordinates</td><td>RA 13h 29m 53s / Dec +47° 11′ 43″</td></tr>
+      <tr><td>Black Hole</td><td>Active Seyfert 2 nucleus at core</td></tr>
+      <tr><td>Composition</td><td>Stars, gas (H, He), dust, dark matter, X-ray binaries</td></tr>
+    </table>
+
+    <div class="callout">
+      The blue regions threading through M51's spiral arms are nurseries of star formation — vast clouds of hydrogen being compressed by NGC 5195's gravitational influence into new suns. What appears as a delicate blue tint in photographs represents the light of millions of stars being born simultaneously.
+    </div>
+
+    <div class="section-body">
+      <p>M51 contains a significant number of <span class="blue-highlight">X-ray binaries</span> — systems where a neutron star or black hole strips material from a companion star, generating intense X-ray radiation. The Chandra X-ray Observatory has mapped dozens of these within the galaxy's disk.</p>
+    </div>
+  </div>
+
+  <!-- The Collision -->
+  <div class="section fade-in">
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-symbol">✦</div>
+      <div class="divider-line"></div>
+    </div>
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <span class="section-title">The Collision in Progress</span>
+    </div>
+    <div class="section-body">
+      <p>What you are looking at is not a peaceful scene. The smaller galaxy below M51 — <span class="highlight">NGC 5195</span> — has been colliding with the Whirlpool Galaxy for hundreds of millions of years, and the process is far from over.</p>
+      <p>Approximately <span class="blue-highlight">500 to 600 million years ago</span>, NGC 5195 passed through M51's disk from behind. It crossed the disk a second time roughly <span class="blue-highlight">50 to 100 million years ago</span> — the geological equivalent of yesterday. The gravitational disruption of these crossings is precisely what sculpted M51's beautifully defined spiral arms. Without the collision, M51 might appear far less dramatic.</p>
+      <p>Today, NGC 5195 sits slightly behind M51 from our vantage point, connected by a faint tidal bridge of stars and gas — a gravitational thread linking two galaxies in a slow-motion embrace. Simulations predict the merger will be <span class="highlight">complete within 1 to 2 billion years</span>, producing a single, irregular elliptical galaxy from the wreckage of both.</p>
+    </div>
+  </div>
+
+  <!-- Future -->
+  <div class="section fade-in">
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-symbol">✦</div>
+      <div class="divider-line"></div>
+    </div>
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <span class="section-title">Past, Present &amp; Future</span>
+    </div>
+    <div class="section-body">
+      <p>The light captured in this image left M51 approximately <span class="highlight">23 million years ago</span> — when our ancestors were early primates walking on an Earth that would be unrecognizable today. The Himalayas were still rising. Grass had only recently evolved. The light was already traveling toward us before humans existed.</p>
+      <p>M51 resides at the outskirts of the <span class="blue-highlight">Virgo Supercluster</span> — the vast gravitational structure that also contains our own Local Group. In the far future, as the universe's expansion accelerates, M51 and its small group of galaxies will become increasingly isolated, drifting apart from other clusters while internally the Whirlpool-NGC 5195 merger plays out to its conclusion.</p>
+    </div>
+
+    <div class="callout">
+      The light you see in this image has been traveling since before the first hominids walked the Earth. It crossed 135 quintillion miles of empty space to land on a sensor in a backyard in Stansbury Park, Utah.
+    </div>
+  </div>
+
+  <!-- Capture info -->
+  <div class="capture-box fade-in">
+    <div class="capture-grid">
+      <div class="capture-item">
+        <span>Instrument</span>
+        ZWO Seestar S30 Pro
+      </div>
+      <div class="capture-item">
+        <span>Location</span>
+        Stansbury Park, Utah
+      </div>
+      <div class="capture-item">
+        <span>Coordinates</span>
+        40°N / 112°W
+      </div>
+      <div class="capture-item">
+        <span>Bortle Class</span>
+        4 — Rural/Suburban
+      </div>
+      <div class="capture-item">
+        <span>Integration</span>
+        128 minutes
+      </div>
+      <div class="capture-item">
+        <span>Date</span>
+        June 1, 2026
+      </div>
+      <div class="capture-item">
+        <span>Filter</span>
+        UV/IR Cut (visible light)
+      </div>
+      <div class="capture-item">
+        <span>Processing</span>
+        In-scope stacking, DBE, AI Denoise
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>M51 · THE WHIRLPOOL GALAXY · NGC 5194</p>
+    <p>Discovered 1773 · First spiral identified 1845</p>
+    <p>23,000,000 light-years · 100 billion stars</p>
+  </div>
+
+</div>
+</body>
+</html>
