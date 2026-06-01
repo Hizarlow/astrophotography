@@ -110,97 +110,32 @@
     margin-top: 12px;
   }
 
-  /* Galaxy visualization */
-  .galaxy-visual {
+  /* Photo */
+  .photo-container {
     margin: 50px auto;
-    width: 220px;
-    height: 220px;
     position: relative;
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
   }
 
-  .galaxy-core {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 30px;
-    height: 30px;
-    background: radial-gradient(circle, #fff8e8, var(--gold) 40%, transparent 70%);
-    border-radius: 50%;
-    box-shadow: 0 0 20px 8px rgba(201,168,76,0.3), 0 0 60px 20px rgba(201,168,76,0.1);
-    animation: pulse 4s ease-in-out infinite;
+  .photo-container img {
+    width: 100%;
+    display: block;
+    filter: brightness(1.05);
   }
 
-  .arm {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100px;
-    height: 100px;
-    transform-origin: 0 0;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-    animation: spin 60s linear infinite;
-  }
-
-  .arm-1 {
-    border-top-color: rgba(107,163,201,0.5);
-    border-right-color: rgba(107,163,201,0.2);
-    transform: translate(-50%, -50%) rotate(0deg);
-    width: 120px;
-    height: 120px;
-  }
-
-  .arm-2 {
-    border-bottom-color: rgba(107,163,201,0.4);
-    border-left-color: rgba(107,163,201,0.15);
-    transform: translate(-50%, -50%) rotate(180deg);
-    width: 100px;
-    height: 100px;
-  }
-
-  .arm-3 {
-    border-top-color: rgba(201,168,76,0.2);
-    transform: translate(-50%, -50%) rotate(45deg);
-    width: 160px;
-    height: 160px;
-  }
-
-  /* Companion galaxy */
-  .companion {
-    position: absolute;
-    bottom: 20px;
-    right: 30px;
-    width: 18px;
-    height: 18px;
-    background: radial-gradient(circle, #e8dfc8, rgba(201,168,76,0.4) 50%, transparent 70%);
-    border-radius: 50%;
-    box-shadow: 0 0 12px 4px rgba(201,168,76,0.2);
-    animation: pulse 5s ease-in-out infinite 1s;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
-  }
-
-  @keyframes pulse-companion {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
-  }
-
-  @keyframes spin {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  .galaxy-label {
+  .photo-caption {
     text-align: center;
     font-family: 'Space Mono', monospace;
     font-size: 9px;
     color: var(--dim);
     letter-spacing: 0.2em;
-    margin-top: 8px;
+    margin-top: 10px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
   }
 
   /* Quick stats bar */
@@ -493,14 +428,10 @@
     <p class="subtitle">23 million light-years from Earth</p>
   </div>
 
-  <div class="galaxy-visual fade-in">
-    <div class="arm arm-1"></div>
-    <div class="arm arm-2"></div>
-    <div class="arm arm-3"></div>
-    <div class="galaxy-core"></div>
-    <div class="companion"></div>
+  <div class="photo-container fade-in">
+    <img src="m51.jpg" alt="M51 Whirlpool Galaxy captured from Stansbury Park, Utah">
   </div>
-  <p class="galaxy-label">M51 &amp; NGC 5195 — not to scale</p>
+  <p class="photo-caption">M51 &amp; NGC 5195 — Stansbury Park, Utah — June 1, 2026 — 128 minutes integration</p>
 
   <div class="stats-bar fade-in">
     <div class="stat">
